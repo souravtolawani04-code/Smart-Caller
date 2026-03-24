@@ -1,0 +1,29 @@
+
+{% for n in numbers if n[0] and n[1] %}
+
+<div class="saved-card">
+
+<div class="saved-left">
+
+<div class="saved-avatar">
+📞
+</div>
+
+<div class="saved-info">
+<h3>{{ n[1] }}</h3>
+<p>{{ n[0] }}</p>
+</div>
+
+</div>
+
+<div class="saved-right">
+
+<span class="saved-location">
+📍 {{ n[2] }}
+</span>
+
+</div>
+
+</div>
+
+{% endfor %}

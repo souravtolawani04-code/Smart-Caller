@@ -1,0 +1,284 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SmartCaller AI | Verification Pro</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<body>
+
+<nav class="top-nav">
+<div class="nav-content">
+
+<a href="/" class="brand-name">🧠 SMART<span>CALLER</span></a>
+
+<div class="menu-items">
+<a href="/features">Features</a>
+<a href="/premium">Premium</a>
+
+<a href="/dashboard">
+<button class="dash-action">Privacy Dashboard</button>
+</a>
+
+</div>
+</div>
+</nav>
+
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <div id ="msg" class="alert-box">
+      {{ messages[0] }}
+    </div>
+  {% endif %}
+{% endwith %}
+
+<header class="hero-section">
+
+<div class="hero-overlay"></div>
+
+<div class="hero-container">
+
+<span class="ai-chip">AI-POWERED REAL-TIME SYSTEM</span>
+
+<h1 class="main-heading">Identify The <span>Unknown.</span></h1>
+
+<p class="hero-para">
+The most advanced browser-based caller ID. Private. Secure. Fast.
+</p>
+
+
+<div class="search-engine-box">
+
+<form class="search-flex" method="POST" action="/verify">
+
+<input type="text" name="phone" placeholder="Enter phone number (e.g. 9876543210)" required>
+
+<label for="img-scan" class="scan-trigger" title="Scan Image with OpenCV">📷</label>
+
+<input type="file" id="img-scan" hidden>
+
+<button type="submit" class="verify-trigger">Verify Now</button>
+
+</form>
+
+</div>
+
+</div>
+
+</header>
+
+
+
+<section class="result-display">
+
+<div class="content-wrapper">
+
+<div class="glass-result-card">
+
+<div class="card-split">
+
+<div class="id-details">
+
+<div class="badge-row">
+
+<span class="verified-tag">✓ AI VERIFIED</span>
+
+<span class="loc-tag">
+📍 {{ result.location if result else "Mumbai, IN" }}
+</span>
+
+</div>
+
+<h2 class="caller-name">
+{{ result.name if result else "Rohan Sharma" }}
+</h2>
+
+<p class="caller-sub">
+Identity validated via Neural Engine
+</p>
+
+
+<div class="action-row">
+
+<form method="POST" action="/report">
+<input type="hidden" name="phone" value="{{ result.phone }}">
+<button type="submit" class="btn-block">🚫 Report Spam</button>
+</form>
+
+
+ 
+<div class="action-row">
+
+
+<form method="POST" action="/save">
+<input type="hidden" name="phone" value="{{ result.phone }}">
+<button class="btn-save">🔖 Save Number</button>
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<div class="risk-meter-container">
+
+<p class="meter-head">SPAM RISK LEVEL</p>
+
+<h3 class="meter-value">
+{{ result.risk if result else "MEDIUM RISK" }}
+</h3>
+
+<div class="progress-track">
+
+<div class="progress-fill"
+style="width: {{ result.risk_width if result else '55%' }};">
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<div class="alert-container">
+
+<div class="live-warning">
+
+<span class="pulse-indicator"></span>
+
+<p>
+
+<strong>LIVE ALERT:</strong> AI detected high spam activity from "Electricity Department" spoof numbers.
+
+</p>
+
+</div>
+
+</div>
+
+
+
+<section id="features" class="features-area">
+
+<div class="content-wrapper">
+
+<h2 class="section-title">Core System Features</h2>
+
+<div class="feature-grid">
+
+<a href="/security" class="feature-link">
+<div class="f-box">
+<div class="f-icon">🛡️</div>
+<h3>Security Tools</h3>
+<p>Advanced security tools for premium protection against hackers.</p>
+</div>
+</a>
+
+<a href="/selfservice" class="feature-link">
+<div class="f-box">
+<div class="f-icon">⚙️</div>
+<h3>Self-Service</h3>
+<p>Manage all verifications independently through our web interface.</p>
+</div>
+</a>
+
+<a href="/analytics" class="feature-link">
+<div class="f-box">
+<div class="f-icon">📊</div>
+<h3>Spam Analytics</h3>
+<p>Get detailed insights into spam patterns and reporting history.</p>
+</div>
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<section id="premium" class="pricing-area">
+
+<div class="content-wrapper">
+
+<h2 class="section-title">Upgrade Your Protection</h2>
+
+<div class="price-grid">
+
+<div class="price-card">
+
+<h3>Basic</h3>
+
+<div class="price-tag">$0<span>/mo</span></div>
+
+<ul class="check-list">
+<li>Real-time Caller ID</li>
+<li>Spam Risk Info</li>
+</ul>
+
+</div>
+
+
+<div class="price-card pro-active">
+
+<div class="best-badge">BEST VALUE</div>
+
+<h3>Advanced</h3>
+
+<div class="price-tag">$4.99<span>/mo</span></div>
+
+<ul class="check-list">
+<li>Advanced Spam Analytics</li>
+<li>Ad-Free Interface</li>
+<li>Enhanced Security Tools</li>
+</ul>
+
+<button class="verify-trigger">Upgrade Now</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<div class="support-fab">
+<span>💬 Online Support</span>
+</div>
+
+
+
+<footer class="bottom-footer">
+<p>&copy; 2026 SmartCaller AI | Developed for Secure Communications</p>
+</footer>
+
+<script>
+setTimeout(function(){
+    var msg = document.getElementById("msg");
+    if(msg){
+        msg.style.display = "none";
+    }
+}, 2000);
+</script>
+</body>
+</html>

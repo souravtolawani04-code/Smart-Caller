@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="features-grid-section">
+
+<div class="container">
+
+<h2 class="section-title">Spam Analytics</h2>
+
+<div class="analytics-wrapper">
+
+<div class="analytics-grid">
+
+<div class="analytics-card">
+<h3>Total Numbers</h3>
+<p class="analytics-number">{{ total }}</p>
+</div>
+
+<div class="analytics-card">
+<h3>High Risk Numbers</h3>
+<p class="analytics-number">{{ high }}</p>
+</div>
+
+<div class="analytics-card">
+<h3>Medium Risk Numbers</h3>
+<p class="analytics-number">{{ medium }}</p>
+</div>
+
+<div class="analytics-card">
+<h3>Low Risk Numbers</h3>
+<p class="analytics-number">{{ low }}</p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+{% endblock %}

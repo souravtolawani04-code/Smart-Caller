@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="features-grid-section">
+
+<div class="container">
+
+<h2 class="section-title">👤 My Profile</h2>
+
+<form action="/profile" method="POST" class="profile-form">
+
+<input type="text" name="name" placeholder="Enter Name" required>
+<input type="email" name="email" placeholder="Enter Email" required>
+<input type="text" name="phone" placeholder="Enter Phone" required>
+<input type="text" name="city" placeholder="Enter City" required>
+
+<button type="submit">💾 Save Profile</button>
+
+</form>
+
+</div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,55 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="features-grid-section">
+
+<div class="container">
+
+<h2 class="section-title">User Dashboard</h2>
+
+<div class="features-grid">
+
+<!-- Profile -->
+<a href="/profile">
+<div class="f-item">
+<h3>👤 Profile</h3>
+<p>View and manage your account details.</p>
+</div>
+</a>
+
+
+<!-- Saved Numbers -->
+<a href="/saved_numbers" style="text-decoration:none;color:inherit;">
+<div class="f-item">
+<h3>📞 Saved Numbers</h3>
+<p>Numbers that you have verified and saved.</p>
+</div>
+</a>
+
+
+<!-- Spam Reports -->
+<a href="/spam_reports" style="text-decoration:none;">
+<div class="f-item">
+    <h3>🚫 Spam Reports</h3>
+    <p>Numbers that you reported as spam.</p>
+</div>
+</a>
+
+
+<!-- Activity -->
+<a href="/activity">
+<div class="f-item">
+<h3>📊 Activity</h3>
+<p>View your verification activity history.</p>
+</div>
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+{% endblock %}

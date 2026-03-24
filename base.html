@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartCaller AI | Verification Pro</title>
+
+```
+<!-- Use the same CSS file -->
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+```
+
+</head>
+<body>
+
+```
+<!-- ===== HEADER / NAVBAR ===== -->
+<nav class="top-nav">
+    <div class="nav-content">
+        <a href="/" class="brand-name">🧠 SMART<span>CALLER</span></a>
+
+        <div class="menu-items">
+            <a href="/scams">Scams</a>
+            <a href="/features">Features</a>
+            <a href="/premium">Premium</a>
+            <a href="/privacy">Privacy</a>
+            <a href="/dashboard">
+                <button class="dash-action">User Dashboard</button>
+            </a>
+        </div>
+    </div>
+</nav>
+
+
+<!-- ===== PAGE CONTENT WILL LOAD HERE ===== -->
+{% block content %}
+{% endblock %}
+
+
+<!-- ===== SUPPORT BUTTON ===== -->
+<div class="support-fab">
+    <span>💬 Online Support</span>
+</div>
+
+
+<!-- ===== FOOTER ===== -->
+<footer class="bottom-footer">
+    <p>&copy; 2026 SmartCaller AI | Developed for Secure Communications</p>
+</footer>
+
+```
+
+</body>
+</html>

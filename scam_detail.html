@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="features-grid-section">
+
+<div class="container">
+
+<h2 class="section-title">{{ scam.title }}</h2>
+
+<div class="f-item">
+
+<p><strong>What is this?</strong></p>
+<p>{{ scam.desc }}</p>
+
+<br>
+
+<p><strong>How to stay safe?</strong></p>
+<p>{{ scam.avoid }}</p>
+
+</div>
+
+</div>
+
+</section>
+
+{% endblock %}

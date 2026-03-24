@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="features-grid-section">
+
+<div class="container">
+
+<h2 class="section-title">🚫 Spam Reports</h2>
+
+<div class="report-list">
+
+{% for r in reports %}
+
+<div class="report-row">
+
+<div class="report-left">
+<h3>{{ r[1] }}</h3>
+<p>📞 {{ r[0] }}</p>
+<p>📍 {{ r[2] }}</p>
+</div>
+
+<div class="report-right">
+<span class="spam-tag">SPAM</span>
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+</section>
+
+{% endblock %}
